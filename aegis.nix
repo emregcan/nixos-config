@@ -126,6 +126,9 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
 
+  # Tailscale
+  services.tailscale.enable = true;
+
   # Flatpak support
   services.flatpak.enable = true;
 
@@ -139,6 +142,8 @@
   unzip
   ripgrep
   fd
+  pciutils
+  usbutils
 
   # Editors
   nano
