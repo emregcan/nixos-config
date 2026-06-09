@@ -48,6 +48,12 @@
   # Enable the GNOME Desktop Environment.
   services.desktopManager.gnome.enable = true;
   services.displayManager.gdm.enable = true;
+  
+  # Auto-login after LUKS unlock.
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "emreg";
+  };
 
   programs.dconf.enable = true;
 
