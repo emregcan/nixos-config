@@ -161,7 +161,6 @@
 
   # GNOME extensions
   gnomeExtensions.dash-to-dock
-  gnomeExtensions.tiling-assistant
 
   ];
 
