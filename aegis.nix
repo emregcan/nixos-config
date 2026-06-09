@@ -123,6 +123,9 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  #experimental features
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
 
@@ -160,6 +163,29 @@
   gnomeExtensions.dash-to-dock
   gnomeExtensions.tiling-assistant
 
+  ];
+
+  # nix-ld status
+  programs.nix-ld.enable = true;
+
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc
+    zlib
+    openssl
+    glib
+    nss
+    nspr
+    dbus
+    libxkbcommon
+    freetype
+    fontconfig
+    libx11
+    libxext
+    libxi
+    libxrender
+    libxtst
+    libxcb
+    alsa-lib
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
