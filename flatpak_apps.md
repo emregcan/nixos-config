@@ -11,5 +11,5 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
   org.onlyoffice.desktopeditors \
   net.cozic.joplin_desktop \
   com.github.tchx84.Flatseal \
-  org.remmina.Remmina
+  flathub org.zulip.Zulip
 ```
