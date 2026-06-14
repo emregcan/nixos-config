@@ -150,7 +150,7 @@
 
   # Editors
   nano
-  vscodium
+  code-cursor
 
   # Development
   python314

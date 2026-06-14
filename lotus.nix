@@ -63,7 +63,6 @@
         "org/gnome/shell" = {
           enabled-extensions = [
             "dash-to-dock@micxgx.gmail.com"
-            "tiling-assistant@leleat-on-github"
           ];
         };
 
@@ -156,7 +155,6 @@
 
   # Editors
   nano
-  vscodium
   code-cursor
 
   # Development
