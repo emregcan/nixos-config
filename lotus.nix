@@ -140,6 +140,12 @@
   # Flatpak support
   services.flatpak.enable = true;
 
+  # Podman
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+  };
+
   environment.systemPackages = with pkgs; [
   #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   # Core CLI
@@ -152,10 +158,17 @@
   fd
   pciutils
   usbutils
+  yazi
+  lazygit
+  fzf
+  tmux
+  eza
+  bat
+
 
   # Editors
   nano
-  code-cursor
+  neovim
 
   # Development
   python314
@@ -166,6 +179,10 @@
 
   # GNOME extensions
   gnomeExtensions.dash-to-dock
+
+  # LLM
+  codex
+  opencode
 
   ];
 
