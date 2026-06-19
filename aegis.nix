@@ -157,6 +157,7 @@
   # Development
   python314
   go_1_26
+  gcc
 
   # CAD
   freecad
