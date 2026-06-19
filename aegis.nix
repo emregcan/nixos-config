@@ -12,14 +12,17 @@
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 5;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "aegis"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  # Automatic Nix garbage collection.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 28d";
+  };
 
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  networking.hostName = "aegis"; # Define your hostname.
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -58,6 +61,7 @@
           enabled-extensions = [
             "dash-to-dock@micxgx.gmail.com"
             "tiling-assistant@leleat-on-github"
+            "clipboard-history@alexsaveau.dev"
           ];
         };
 
@@ -68,12 +72,19 @@
     }
   ];
 
+  # Remove unused GNOME default applications from the installed desktop profile.
+  # Keep core GNOME tools such as Settings, Files, Console, Calculator,
+  # System Monitor, Disk Utility, document viewer, and image viewer available.
   environment.gnome.excludePackages = with pkgs; [
     epiphany      # GNOME Web
     geary         # Mail
     gnome-maps
     gnome-music
     gnome-tour
+    gnome-contacts
+    gnome-connections
+    simple-scan
+    snapshot
   ];
 
   # Configure keymap in X11
@@ -96,38 +107,29 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
-
-    # use the example session manager (no others are packaged yet so this is enabled by default,
-    # no need to redefine it in your config for now)
-    #media-session.enable = true;
   };
-
-  # Enable touchpad support (enabled default in most desktopManager).
-  # services.xserver.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."emreg" = {
     isNormalUser = true;
     description = "emreg";
-    extraGroups = [ "networkmanager" "wheel" ];
-    # packages = with pkgs; [
-    #  thunderbird
-    # ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
-  # Install firefox.
+  # Install Firefox through NixOS.
   programs.firefox.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  #experimental features
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
+  # Enable flakes
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Tailscale
   services.tailscale.enable = true;
@@ -136,9 +138,9 @@
   services.flatpak.enable = true;
 
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
   # Core CLI
   git
+  git-lfs
   tree
   wget
   curl
@@ -162,10 +164,13 @@
   # GNOME extensions
   gnomeExtensions.dash-to-dock
   gnomeExtensions.tiling-assistant
+  gnomeExtensions.clipboard-history
 
   ];
 
-  # nix-ld status
+  # Enable nix-ld for prebuilt dynamically linked Linux binaries.
+  # This helps external tools and editor plugins that expect a standard
+  # Linux dynamic linker path instead of NixOS store-based linking.
   programs.nix-ld.enable = true;
 
   programs.nix-ld.libraries = with pkgs; [
@@ -187,25 +192,6 @@
     libxcb
     alsa-lib
   ];
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions

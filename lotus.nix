@@ -90,12 +90,18 @@
     }
   ];
 
+  # Remove unused GNOME default applications from the installed desktop profile.
+  # Keep core GNOME tools such as Settings, Files, Console, Calculator,
+  # System Monitor, Disk Utility, document viewer, and image viewer available.
   environment.gnome.excludePackages = with pkgs; [
     epiphany      # GNOME Web
     geary         # Mail
     gnome-maps
     gnome-music
     gnome-tour
+    gnome-contacts
+    gnome-connections
+    simple-scan
   ];
 
   # Configure keymap in X11
@@ -124,17 +130,23 @@
   users.users."emreg" = {
     isNormalUser = true;
     description = "emreg";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
-  # Install firefox.
+  # Install Firefox through NixOS.
   programs.firefox.enable = true;
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # Enable flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # Tailscale
   services.tailscale.enable = true;
@@ -143,7 +155,6 @@
   services.flatpak.enable = true;
 
   environment.systemPackages = with pkgs; [
-
   # Core CLI
   git
   git-lfs
@@ -173,7 +184,9 @@
 
   ];
 
-  # nix-ld status
+  # Enable nix-ld for prebuilt dynamically linked Linux binaries.
+  # This helps external tools and editor plugins that expect a standard
+  # Linux dynamic linker path instead of NixOS store-based linking.
   programs.nix-ld.enable = true;
 
   programs.nix-ld.libraries = with pkgs; [
