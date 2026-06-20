@@ -154,14 +154,6 @@
   nano
   zed-editor
 
-  # Development
-  python314
-  go_1_26
-  gcc
-
-  # CAD
-  freecad
-
   # GNOME extensions
   gnomeExtensions.dash-to-dock
   gnomeExtensions.tiling-assistant

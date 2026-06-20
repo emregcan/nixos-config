@@ -9,5 +9,6 @@ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.f
   org.mozilla.Thunderbird \
   org.onlyoffice.desktopeditors \
   net.cozic.joplin_desktop \
+  org.freecad.FreeCAD \
   com.github.tchx84.Flatseal
 ```
