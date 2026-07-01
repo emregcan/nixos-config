@@ -1,7 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="$HOME/Documents/mynixconfig"
+# Normal day-to-day deploy for the current machine.
+#
+# Detects the current hostname, deploys the matching <hostname>.nix to
+# /etc/nixos/configuration.nix, rebuilds, and optionally commits.
+#
+# For a fresh install use scripts/first-setup.sh instead.
+#
+# Usage:
+#   ./scripts/deploy-current-host.sh
+#   ./scripts/deploy-current-host.sh "feat(nixos): update lotus configuration"
+
+# Resolve the repository directory from the script location, not the CWD.
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+REPO_DIR="$(cd -- "$SCRIPT_DIR/.." && pwd)"
 HOSTNAME="$(hostname -s)"
 HOST_CONFIG="$REPO_DIR/${HOSTNAME}.nix"
 TARGET_CONFIG="/etc/nixos/configuration.nix"

@@ -73,22 +73,9 @@
 
   programs.dconf.enable = true;
 
-  programs.dconf.profiles.user.databases = [
-    {
-      settings = {
-        "org/gnome/shell" = {
-          enabled-extensions = [
-            "dash-to-dock@micxgx.gmail.com"
-            "clipboard-history@alexsaveau.dev"
-          ];
-        };
-
-        "org/gnome/desktop/wm/preferences" = {
-          button-layout = ":minimize,maximize,close";
-        };
-      };
-    }
-  ];
+  # One-time GNOME user/session defaults (enabled extensions and window
+  # button layout) are applied per-user by scripts/apply-gnome-defaults.sh
+  # during first setup, not declaratively here.
 
   # Remove unused GNOME default applications from the installed desktop profile.
   # Keep core GNOME tools such as Settings, Files, Console, Calculator,
