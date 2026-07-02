@@ -61,6 +61,9 @@ install_work_git_sync() {
 
   mkdir -p "$bin_dir" "$unit_dir"
 
+echo "==> Ensuring Work directory exists"
+mkdir -p "$HOME/Documents/Work"
+
   install -m 0755 "$SCRIPT_DIR/sync-work-git-repos.sh" "$installed_script"
 
   cat > "$unit_dir/work-git-sync.service" <<'EOF'
