@@ -17,6 +17,7 @@ APPS=(
   org.mozilla.Thunderbird
   org.onlyoffice.desktopeditors
   net.cozic.joplin_desktop
+  org.freecad.FreeCAD
   com.github.tchx84.Flatseal
 )
 
