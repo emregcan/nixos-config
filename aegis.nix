@@ -111,6 +111,12 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # Enable Direnv
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+  };
+
   # Enable flakes
   nix.settings.experimental-features = [
     "nix-command"
