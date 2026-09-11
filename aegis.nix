@@ -141,6 +141,7 @@
   fd
   pciutils
   usbutils
+  gh
 
   # Editors
   nano
