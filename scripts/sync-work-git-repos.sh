@@ -12,7 +12,7 @@ set -euo pipefail
 
 WORK_ROOT="${WORK_ROOT:-$HOME/Documents/Work}"
 
-LOG_DIR="$HOME/.local/state/mynixconfig"
+LOG_DIR="$HOME/.local/state/nixos-config"
 LOG_FILE="$LOG_DIR/work-git-sync.log"
 
 mkdir -p "$LOG_DIR"

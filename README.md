@@ -1,4 +1,4 @@
-# mynixconfig
+# NixOS Config
 
 Personal NixOS configuration files and deployment scripts.
 
@@ -12,7 +12,7 @@ The workflow is split into two flows:
 ## Repository contents
 
 ```text
-mynixconfig/
+nixos-config/
 ├── aegis.nix
 ├── lotus.nix
 ├── flatpak_apps.md
@@ -112,7 +112,7 @@ conflicts. Repositories that are dirty, detached, without an upstream,
 ahead-only, or diverged are skipped after fetch. Activity is logged to:
 
 ```text
-~/.local/state/mynixconfig/work-git-sync.log
+~/.local/state/nixos-config/work-git-sync.log
 ```
 
 The root directory defaults to `~/Documents/Work` and can be overridden with
@@ -136,7 +136,7 @@ instead of copying the wrong configuration.
 The repository is the source of truth for editable NixOS configuration files.
 
 ```text
-~/Documents/mynixconfig/<hostname>.nix
+~/Documents/nixos-config/<hostname>.nix
         ↓
 /etc/nixos/configuration.nix
         ↓
