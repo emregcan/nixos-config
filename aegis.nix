@@ -146,6 +146,10 @@
   # Editors
   nano
   zed-editor
+  
+  # Development
+  python3
+  go_1_26
 
   # GNOME extensions
   gnomeExtensions.dash-to-dock
