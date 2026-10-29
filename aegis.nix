@@ -142,6 +142,7 @@
   pciutils
   usbutils
   gh
+  forgejo-cli
 
   # Editors
   nano
