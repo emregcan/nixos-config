@@ -169,6 +169,7 @@
   # Development
   python3
   go_1_26
+  freecad
 
   # GNOME extensions
   gnomeExtensions.dash-to-dock
