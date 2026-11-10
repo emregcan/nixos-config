@@ -143,6 +143,7 @@
 
   # Tailscale
   services.tailscale.enable = true;
+  services.resolved.enable = true;
 
   # Flatpak support
   services.flatpak.enable = true;
