@@ -161,6 +161,7 @@
   pciutils
   usbutils
   gh
+  jq
 
   # Editors
   nano
