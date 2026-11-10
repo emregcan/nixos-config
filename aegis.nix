@@ -125,6 +125,7 @@
 
   # Tailscale
   services.tailscale.enable = true;
+  services.resolved.enable = true;
 
   # Flatpak support
   services.flatpak.enable = true;
@@ -150,6 +151,7 @@
   # Development
   python3
   go_1_26
+  freecad
 
   # GNOME extensions
   gnomeExtensions.dash-to-dock
